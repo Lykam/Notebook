@@ -62,7 +62,7 @@ Create the file at the correct path with this exact content, substituting the ac
 
 ### Watchlist
 
-| Ticker | Catalyst | Float | RVOL | Gap | Pre-Market High | Plan |
+| Ticker | Catalyst | Float | RVOL | Gain vs Prior Close | Pre-Market High | Plan |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 | | | | | | | |

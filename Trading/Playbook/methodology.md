@@ -41,13 +41,15 @@ Every rule in this playbook addresses one of these failure modes directly.
 ### Must-Have Criteria (all required before considering a trade)
 
 - [ ] Clear catalyst in the last 24 hours (news, not speculation)
-- [ ] Gapping up pre-market
+- [ ] Gaining significantly vs prior close (gapping up pre-market, ideally 10%+)
+- [ ] Track how much it has extended from today's open by entry time (Gain vs Open) — earlier entry = less extended = better R
 - [ ] RVOL elevated vs. 30-day average at that time of day (5x+ preferred)
 
 ### Strong-to-Have Criteria (prefer all of these)
 
 - Float under 20M shares (under 10M is ideal)
-- Gap of 10% or more
+- Gain vs prior close of 10%+ (overnight + pre-market move)
+- Gain vs open at entry: ideally entering early in the intraday move, not chasing extended
 - RVOL of 5x or higher
 - Price under $20 (best range: $1–$10 for percentage move potential)
 - Pre-market volume building from 7:00 AM ET onward

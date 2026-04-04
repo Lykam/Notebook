@@ -165,7 +165,8 @@ Please answer:
 3. Catalyst: What was the news? (one sentence)
 4. Float: Approximate float in millions? (e.g., "8M")
 5. RVOL: Approximate relative volume at entry? (e.g., "12x")
-6. Gap: Approximate pre-market gap? (e.g., "45%")
+6. Gain vs Prior Close: How much had the stock moved from yesterday's close by the time you were watching it? (e.g., "+45%" — overnight + pre-market move)
+6b. Gain vs Open: How much had the stock already moved from today's open by your entry? (e.g., "+12%" — intraday extension at entry time)
 7. Market condition: Hot / Cold / Choppy?
 8. MACD at entry: Positive / Negative / Flat?
 9. EMA resistance: Were any major EMAs (9/20/50/200) nearby as resistance? (e.g., "None" or "50 EMA")
@@ -241,7 +242,8 @@ Find the `## Trades` section in the journal file. Replace the placeholder or app
 | Catalyst | [description] |
 | Float | [X]M shares |
 | RVOL | [X]x |
-| Gap | [X]% |
+| Gain vs Prior Close | [X]% |
+| Gain vs Open | [X]% |
 | Market Condition | [Hot / Cold / Choppy] |
 | Entry Price | $[X.XX] |
 | Stop Price | $[X.XX] |
@@ -282,6 +284,19 @@ Rule violations: [X across Y trades — list them] or "None — clean session"
 If violations exist, name them explicitly and reference the specific rule from the methodology.
 
 Remind the user to complete the **Daily Recap** section in the journal before closing for the day.
+
+---
+
+## Step 12: Auto-Enrich the Journal
+
+After writing all trades, run the enrichment script to auto-fill `Float`, `Catalyst`, `Gain vs Prior Close`, `Gain vs Open`, `RVOL`, and `Market Condition` for any fields left as `Unknown`:
+
+```
+cd Trading/tools
+python enrich_journals.py [YYYY-MM-DD]
+```
+
+Use the specific date that was just journaled (not all files). Report the output to the user — how many fields were filled and for which tickers. If the script errors or returns 0 fields updated, note it but don't block the user; they can run it manually.
 
 ---
 

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python migrate_gap_fields.py)",
+      "Bash(python enrich_journals.py)",
+      "Bash(grep -rn \"^| Gain vs Open | Unknown |$\" C:UsersPCGitProjectsNotebookTradingJournal)",
+      "Bash(python fix_watchlist_spurious_rows.py)",
+      "Bash(ls \"C:\\\\Users\\\\PC\\\\GitProjects\\\\Notebook\"/*.py)",
+      "Bash(python enrich_journals.py 2026-03-27)"
+    ]
+  }
+}

@@ -15,7 +15,8 @@ This is the reference template for a single trade entry block. The `/log-trade` 
 | Catalyst | [Description of the news/catalyst] |
 | Float | [X]M shares |
 | RVOL | [X]x |
-| Gap | [X]% |
+| Gain vs Prior Close | [X]% |
+| Gain vs Open | [X]% |
 | Market Condition | Hot / Cold / Choppy |
 | Entry Price | $X.XX |
 | Stop Price | $X.XX |

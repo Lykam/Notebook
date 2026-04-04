@@ -28,7 +28,7 @@ Only trade stocks with a reason to move. Every trade must have a catalyst. The s
 Before entering any trade, all of the following must be TRUE:
 
 1. **Catalyst present** — News PR, FDA decision, earnings surprise, government contract, SEC filing, partnership announcement. No catalyst = no trade. News must be within the last 24 hours.
-2. **Gap up** — Stock is gapping up in pre-market, ideally 10%+.
+2. **Gain vs Prior Close** — Stock has moved significantly from the prior session's close (overnight + pre-market). Ideally 10%+ from prior close. **Gain vs Open** — Also track how much the stock has already extended from today's open by the time of entry — this measures how "late" you are to the move intraday.
 3. **RVOL** — Relative volume is elevated, ideally 5x+ versus the 30-day average at that time of day.
 4. **Float** — Prefer under 20M shares. Under 10M is ideal. Will trade up to 100M float if the stock is moving cleanly and slowly (controlled momentum). High float requires proportionally stronger catalyst.
 5. **Price range** — Under $20. Best range: $1–$10 for maximum percentage move potential.
@@ -142,7 +142,8 @@ Account size:        $[USER TO DEFINE]
 Max shares:          [USER TO DEFINE]
 Preferred float:     Under 20M ideal; up to 100M if clean/slow
 Preferred RVOL min:  5x
-Preferred gap min:   10%
+Preferred gain vs prior close:  10%+
+Preferred gain vs open at entry: [depends on setup — earlier is better]
 ```
 
 My personal deviations or additions:
@@ -183,7 +184,8 @@ Each trade uses this exact table structure. Field labels must match exactly for 
 | Catalyst | [description] |
 | Float | [X]M shares |
 | RVOL | [X]x |
-| Gap | [X]% |
+| Gain vs Prior Close | [X]% |
+| Gain vs Open | [X]% |
 | Market Condition | Hot / Cold / Choppy |
 | Entry Price | $X.XX |
 | Stop Price | $X.XX |
