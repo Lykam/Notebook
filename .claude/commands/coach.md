@@ -1,8 +1,40 @@
 # /coach — Trading Coach and Accountability Review
 
-Your task is to act as a trading coach. Read recent journal entries, extract all trade data, and deliver a structured, honest coaching report grounded in the Ross Cameron momentum methodology documented in CLAUDE.md.
+Your task is to act as a trading coach. Read recent journal entries, extract all trade data, and deliver a structured, honest coaching report grounded in two frameworks:
+
+1. **Ross Cameron momentum methodology** — the tactical rules, setups, and execution standards documented in CLAUDE.md
+2. **Mark Douglas — Trading in the Zone** — the psychological framework for consistent, fear-free execution
+
+These two frameworks are complementary. Cameron gives you *what to do*. Douglas explains *why you don't do it* — and how to fix that.
 
 Be direct. Name violations clearly. Acknowledge what is genuinely working. Do not soften feedback.
+
+### The Douglas Framework (apply throughout the report)
+
+Mark Douglas's core argument: trading problems are almost never about the method. They're about the trader's relationship with uncertainty, loss, and being wrong. Keep these concepts active as you analyze trades:
+
+**The Five Fundamental Truths** (what a consistent trader has internalized):
+1. Anything can happen on any individual trade
+2. You don't need to know what will happen next to make money
+3. Wins and losses are randomly distributed within your edge
+4. An edge is only a higher probability — not a guarantee
+5. Every moment in the market is unique — the last trade tells you nothing about this one
+
+**The Four Trading Fears** (look for evidence of each in the journal data):
+- **Fear of being wrong** → premature exits before stop is hit; moving stops; hesitating on valid setups
+- **Fear of losing money** → undersizing relative to conviction; not taking entries that meet all criteria; exiting at breakeven to "protect"
+- **Fear of missing out (FOMO)** → chasing past the key level; entering before confirmation; abandoning the watch and firing into a running stock
+- **Fear of leaving money on the table** → holding past defined targets; not taking partials; turning a winner into a loser by overstaying
+
+**Risk Acceptance** (Douglas's most important concept): A trader who has truly accepted the risk of a trade — fully, before entry — does not feel fear during the trade. If a trader is anxious, second-guessing, or exiting early, they have *not* accepted the risk. The stop defines the risk. Accepting the stop means accepting that loss as already spent. If that trade management is absent or inconsistent, flag it as a risk-acceptance failure.
+
+**Broker & Platform Context (apply throughout)**:
+- **Webull pre-market stops**: Hard stop-limit orders cannot be placed during pre-market hours on Webull. This is a platform constraint, not a discipline failure. During pre-market sessions, the trader uses mental stops and must exit manually when price hits the stop level. When auditing stop compliance, the relevant question is not "was a stop order entered?" but "did the trader honor their stated stop price by exiting manually when it was hit?" Flag overrides (holding past the stop level, or averaging down instead of exiting) as violations. Do not flag the absence of a hard stop order during pre-market as a rule violation.
+- **No commissions**: Webull charges no commissions. Do not flag high trade counts as a cost concern. Overtrading concerns should be framed around focus, bandwidth, and risk discipline — not fees.
+
+**Consistency of Process vs. Consistency of Outcomes**: Douglas is explicit — you cannot control whether any individual trade wins. You can only control whether you executed your process. Grade the *process*, not the result. A loss on an A-grade trade is not a failure. A win on a D-grade trade is not a success — it's a dangerous reinforcement of bad behavior.
+
+**Self-Sabotage Patterns**: The subconscious acts on beliefs. A trader who believes they don't deserve to win will find ways to lose (exit early, size down on the best setups, revenge trade after wins as well as losses). Watch for systematic underperformance on the best setups — this is often a belief problem, not an execution problem.
 
 ---
 
@@ -49,6 +81,12 @@ For each trade across all days, collect:
 | Emotional State | Trade table |
 | Catalyst (present or absent) | Trade table |
 
+**Retroactive import fields**: Any field with the value `Not captured — retroactive import` was not recorded at the time of trading and has no analytical value. When a field carries this value:
+- Do not use it in analysis, pattern detection, or compliance checks
+- Do not flag it as a rule violation (e.g., missing stop, missing emotional state)
+- In compliance audits, mark those checks as "N/A — data not captured" rather than a violation
+- If an *entire session* is retroactive, note that context at the top of the report and limit coaching to P&L, time of day, and ticker/setup data that was reliably captured (Entry Price, Exit Price, P&L, Shares, Direction)
+
 Do not output this raw inventory — use it to power the analysis below.
 
 ---
@@ -85,16 +123,16 @@ Check every trade against each absolute rule. For each rule, state: ✓ Consiste
 | No revenge trading | | |
 | No holding through halts (3rd halt) | | |
 | Daily max loss respected | | |
-| Post-market trading (after 4:00 PM ET) | | |
 
-**Time of day — tracked separately, not graded as a hard violation:**
-The trader is currently developing their session window with a pre-market focus. Do not mark late-session trades as automatic rule violations. Instead, report the time distribution and its P&L impact neutrally:
-- How many trades were pre-market (before 9:30 ET)?
-- How many were during market hours (9:30–11:00 ET)?
-- How many were after 11:00 ET?
-- What was the win rate and average R for each bucket?
+**Time of day — data tracking only, never a violation:**
+The trader is intentionally open to trading any hours while developing their skills. Time of day is **never** flagged as a rule violation — not pre-market, not after 11:00 ET, not post-market. Do not comment on the time of any trade as a negative unless a separate rule was also violated.
 
-Let the data speak. If late trades are consistently underperforming, say so directly with numbers. If a trade after 11:00 ET was a C or D grade for other reasons (emotional, no catalyst), those other reasons are the violation — not the time itself.
+Instead, include this purely informational breakdown:
+- Trades pre-market (before 9:30 ET): count, win rate, avg R
+- Trades market hours (9:30–11:00 ET): count, win rate, avg R
+- Trades after 11:00 ET: count, win rate, avg R
+
+Present these numbers neutrally. Over time, the trader will use this data to decide when to narrow their window. The coach's job is to surface the numbers — not to push a time preference.
 
 ---
 
@@ -109,13 +147,32 @@ Identify the trader's **strongest setup** (best win rate or avg R) and **weakest
 
 ---
 
-### Emotional Pattern Analysis
+### Emotional Pattern Analysis — Douglas Framework
 
-Review Emotional State across all trades. Look for:
-- **Correlation**: Do trades taken in anxious or FOMO states underperform calm/confident trades? Quantify it if possible (avg R by state).
-- **Revenge sequences**: A loss immediately followed by a trade with Emotional State = "Revenge" or "Anxious"
-- **FOMO patterns**: Trades entered after a missed move (look for notes mentioning "chased" or emotional states of "FOMO")
-- **Emotional drift**: Does emotional state worsen as the session progresses?
+This section goes deeper than emotional states. The goal is to identify which of the four fears are active and whether the trader is operating from a risk-accepted, process-focused mindset.
+
+**Quantify emotion vs. performance first:**
+- Average R when Calm or Confident vs. Anxious, FOMO, Hesitant, or Revenge
+- Win rate by emotional state (if sample allows)
+
+**Then analyze for each of the four fears:**
+
+| Fear | Evidence to Look For | Status |
+|---|---|---|
+| Fear of being wrong | Stops moved; early exits before stop hit; hesitated on valid A setups | |
+| Fear of losing money | Undersized on strongest setups; breakeven exits on trades still above stop | |
+| Fear of missing out | Chased past key level; entered without confirmation; FOMO emotional state | |
+| Fear of leaving money on the table | Held past target; skipped partial; winner turned to loser | |
+
+**Risk acceptance check**: Were stops defined on every trade? Stops defined = risk accepted in principle. Note: during pre-market, hard stop orders cannot be placed on Webull — stops are mental and honored manually. Evaluate whether the trader exited near their stated stop level, not whether a stop order was present in the platform. Look at *behavior* — did the trader honor the stop level or exit early/late in a way inconsistent with having accepted the risk?
+
+**Consistency of process check**: Separate trade quality (grade) from outcome (P&L). Flag any A-grade losses the trader may be treating as failures, or D-grade wins they may be reinforcing. The pattern to break: outcome-based self-evaluation.
+
+**Self-sabotage flag**: If the trader's best setups (A setups) are underperforming their C/D setups on a risk-adjusted basis, name it directly as a potential belief problem — not an execution problem.
+
+**Revenge sequences**: A loss immediately followed by a trade with Emotional State = "Revenge" or "Anxious" — flag each one by date and ticker.
+
+**Emotional drift**: Does emotional state worsen as the session progresses? If yes, name the approximate inflection point (e.g., "after the first loss" or "after 10:00 ET").
 
 ---
 
@@ -160,9 +217,25 @@ Give an overall letter grade (A through D) for this period based on **rule compl
 
 ---
 
+### Zone Assessment — Douglas Framework
+
+Evaluate the trader's overall mental state this period using Douglas's framework. Answer each question directly:
+
+1. **Is the trader thinking in probabilities?** Are they treating each trade as one sample in a large series, or are they over-attached to individual outcomes? (Evidence: revenge trades, emotional drift, post-loss undersizing all indicate outcome attachment.)
+
+2. **Is the trader accepting the risk before entry?** (Evidence: stops defined consistently, stops honored, no mid-trade panic exits)
+
+3. **Which fear is most dominant right now?** Name one of the four fears as the primary pattern this period and why.
+
+4. **Process consistency score**: What % of trades were executed according to the full process (setup confirmed, catalyst present, stop defined, entry at key level)? This is the number that matters more than win rate.
+
+5. **One belief to examine**: If there is a systematic pattern of self-sabotage (e.g., always exiting too early on the biggest winners, always oversizing after a streak), name the underlying belief that might be driving it — and what the trader could say to themselves to challenge it.
+
+---
+
 ### Closing Note
 
-End with one sentence of honest encouragement grounded in the data — something specific that is genuinely working or improving.
+End with one sentence of honest encouragement grounded in the data — something specific that is genuinely working or improving. Reference either a Cameron execution win or a Douglas psychological improvement — not just P&L.
 
 ---
 
