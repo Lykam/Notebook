@@ -59,7 +59,7 @@ Reference template for a full trading day. The `/journal` command creates this a
 
 ### Rule Violations Today
 
-[List each violation specifically: "Traded $TICKER after 11:00 ET at full size — violated time rule"
+[List each violation specifically: "Traded $TICKER without a confirmed catalyst — violated rule #2"
 Or: "None — clean day"]
 
 ### Key Learning

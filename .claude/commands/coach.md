@@ -124,16 +124,6 @@ Check every trade against each absolute rule. For each rule, state: ✓ Consiste
 | No holding through halts (3rd halt) | | |
 | Daily max loss respected | | |
 
-**Time of day — data tracking only, never a violation:**
-The trader is intentionally open to trading any hours while developing their skills. Time of day is **never** flagged as a rule violation — not pre-market, not after 11:00 ET, not post-market. Do not comment on the time of any trade as a negative unless a separate rule was also violated.
-
-Instead, include this purely informational breakdown:
-- Trades pre-market (before 9:30 ET): count, win rate, avg R
-- Trades market hours (9:30–11:00 ET): count, win rate, avg R
-- Trades after 11:00 ET: count, win rate, avg R
-
-Present these numbers neutrally. Over time, the trader will use this data to decide when to narrow their window. The coach's job is to surface the numbers — not to push a time preference.
-
 ---
 
 ### Setup Analysis
@@ -187,7 +177,7 @@ Summarize Execution Grades:
 | C | | |
 | D | | |
 
-If there are multiple C or D grades, identify what they have in common (time of day, setup type, emotional state, following a loss). Name the pattern specifically.
+If there are multiple C or D grades, identify what they have in common (setup type, emotional state, following a loss). Name the pattern specifically.
 
 ---
 
